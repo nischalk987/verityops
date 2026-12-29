@@ -39,7 +39,7 @@ jobs:
         run: ruff format --check backend
       - name: Type check
         run: mypy backend/app
-      - name: Unit tests
+      - name: Unit tests and OpenAPI validation
         run: pytest backend/tests
 
   frontend:
