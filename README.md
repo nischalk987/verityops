@@ -134,6 +134,11 @@ verityops/
 
 The structure may evolve as implementation decisions are tested.
 
+
+## Architecture and engineering standards
+
+The initial architecture baseline, module boundaries, trust boundaries, request/job flows, operational quality attributes, and failure semantics are documented in [docs/architecture/README.md](docs/architecture/README.md). Decision records are indexed in [docs/architecture/adr](docs/architecture/adr/README.md); current risks are tracked in the [architecture risk register](docs/architecture/risk-register.md), and unresolved choices in [deferred decisions](docs/architecture/decisions.md).
+
 ## Responsible data handling
 
 - Begin with synthetic data, public datasets, and explicitly authorised applications.
