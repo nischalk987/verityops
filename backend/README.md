@@ -16,7 +16,7 @@ From the repository root:
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -e .\backend[dev]
+python -m pip install -e "./backend[dev]"
 Copy-Item .env.example .env
 ```
 
