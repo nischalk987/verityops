@@ -221,3 +221,49 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local databases and infrastructure
+.postgres/
+redis-data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Model and experiment artifacts (keep metadata/configs in Git)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.engine
+*.bin
+ml/artifacts/
+ml/outputs/
+ml/runs/
+wandb/
+mlflow/
+datasets/private/
+datasets/local/
+
+# Local secrets and environment files
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
