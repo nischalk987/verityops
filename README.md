@@ -27,7 +27,46 @@ It aims to identify issues such as unsupported claims, contradictions, irrelevan
 | Regression Monitoring | Compare evaluations across prompt, model, and retrieval versions |
 | Failure Investigation | Present traces, findings, supporting evidence, and investigation guidance |
 
-## Planned architecture
+## System architecture flowchart
+
+The following diagram shows the planned end-to-end flow. It is an intended architecture, not an implemented system.
+
+```mermaid
+flowchart TD
+    A["Company AI Application<br/>Chatbot · RAG · AI Agent"] --> B["VERITYOPS SDK / HTTP API"]
+    B --> C["Authentication · Validation · Redaction"]
+    C --> D["Trace Ingestion Service"]
+    D --> E[("PostgreSQL<br/>Projects · Traces · Findings")]
+    D --> F["Background Job Queue<br/>Redis + Celery"]
+
+    F --> G["Evaluation Orchestrator"]
+    G --> H["Evidence & Context Evaluation"]
+    G --> I["Relevance Classifier"]
+    G --> J["Hugging Face Fine-tuned Models"]
+    G --> K["Optional Model Providers<br/>Groq · Gemini"]
+    G --> L["Security Checks<br/>Prompt Injection · PII"]
+
+    H --> M["Finding Aggregation & Review"]
+    I --> M
+    J --> M
+    K --> M
+    L --> M
+
+    M --> E
+    M --> N["Investigation & Alerting Service"]
+    N --> O["React Dashboard<br/>Traces · Evidence · Findings · Reports"]
+```
+
+### Architecture responsibilities
+
+1. **Integration:** A company's authorised AI application sends selected prompts, responses, reference context, and trace metadata through the SDK or HTTP API.
+2. **Ingestion and protection:** The backend authenticates the request, validates its fields, applies configured redaction, and stores the trace.
+3. **Asynchronous evaluation:** Redis and Celery dispatch evaluation jobs so ingestion does not need to wait for every model check.
+4. **Specialised checks:** The orchestrator runs evidence-support and contradiction checks, relevance classification, security checks, and optional model-assisted evaluation.
+5. **Finding aggregation:** Results are combined with their evidence, evaluator version, limitations, and review status. Disagreement between evaluators is preserved rather than hidden by majority voting.
+6. **Investigation:** Findings and traces are presented in the dashboard for developer review and follow-up.
+
+## Planned technology stack
 
 The initial implementation is intended to use a modular-monolith architecture.
 
