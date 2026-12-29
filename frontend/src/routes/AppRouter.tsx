@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import { AppLayout } from "../layouts/AppLayout";
 import { ProductPage } from "../pages/Pages";
 import { StatePanel } from "../components/StatePanel";
@@ -22,8 +22,7 @@ export function AppRouter() {
         <Route path="findings" element={<ProductPage />} />
         <Route path="settings" element={<ProductPage />} />
         <Route path="access-denied" element={<AccessDenied />} />
-        <Route path="not-found" element={<NotFound />} />
-        <Route path="*" element={<Navigate to="/not-found" replace />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );
