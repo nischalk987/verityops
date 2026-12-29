@@ -1,8 +1,9 @@
 """Validated application configuration."""
 
 from functools import lru_cache
+from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,24 +11,34 @@ class Settings(BaseSettings):
     """Runtime settings loaded from environment variables."""
 
     model_config = SettingsConfigDict(
-        env_file=(".env", "../.env"),
+        env_file=("backend/.env", ".env", "../.env"),
         env_prefix="VERITYOPS_",
-        
         env_file_encoding="utf-8",
         extra="ignore",
+        validate_default=True,
     )
 
     app_name: str = "VERITYOPS"
-    app_env: str = "development"
-    log_level: str = "INFO"
+    app_env: Literal["development", "test", "production"] = "development"
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     api_v1_prefix: str = "/api/v1"
-    database_url: str = Field(
-        default="postgresql+psycopg://verityops:verityops@localhost:5432/verityops"
-    )
+    database_url: str = "postgresql+psycopg://verityops:verityops@localhost:5432/verityops"
     redis_url: str = "redis://localhost:6379/0"
     enable_external_providers: bool = False
     enable_redaction: bool = True
     trace_retention_days: int = Field(default=30, ge=1, le=3650)
+    api_key_pepper: SecretStr | None = None
+    secret_key: SecretStr | None = None
+
+    @model_validator(mode="after")
+    def validate_production_secrets(self) -> "Settings":
+        """Require explicitly configured application secrets in production."""
+        if self.app_env == "production":
+            if not self.api_key_pepper or not self.api_key_pepper.get_secret_value().strip():
+                raise ValueError("VERITYOPS_API_KEY_PEPPER must be set in production.")
+            if not self.secret_key or not self.secret_key.get_secret_value().strip():
+                raise ValueError("VERITYOPS_SECRET_KEY must be set in production.")
+        return self
 
 
 @lru_cache
