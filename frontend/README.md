@@ -8,12 +8,12 @@ From the repository root:
 
 ```powershell
 cd frontend
-npm ci
+npm install
 Copy-Item .env.example .env
 npm run dev
 ```
 
-Use `npm install` rather than `npm ci` only when intentionally changing dependencies and regenerating the lockfile. The API base URL is public browser configuration: set `VITE_API_BASE_URL` to the backend's versioned API URL. Do not put API keys, credentials, or other secrets in Vite environment variables; values prefixed with `VITE_` are exposed to the browser bundle.
+The CI workflow generates and checks the npm lockfile with Node 22. Once `frontend/package-lock.json` is committed, use `npm ci` for clean installs. Use `npm install` when intentionally changing dependencies and regenerate/commit the lockfile. The API base URL is public browser configuration: set `VITE_API_BASE_URL` to the backend's versioned API URL. Do not put API keys, credentials, or other secrets in Vite environment variables; values prefixed with `VITE_` are exposed to the browser bundle.
 
 ## Commands
 
