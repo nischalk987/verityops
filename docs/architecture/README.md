@@ -12,7 +12,7 @@ This document defines the initial system boundary and engineering rules. It is n
 ## Architecture principles
 
 1. **Explicit instrumentation:** An application sends only selected fields through the SDK or authenticated API. No packet interception, browser scraping, hidden proxying, or passive collection is in scope.
-2. **Evidence before verdict:** Every evaluation finding records the check, evaluator/version, relevant input evidence, result, and limitations. An automated result is an indicator for investigation, not proof of truth, exploitability, or root cause.
+2. **Evidence before verdict:** Every evaluation finding records the check, evaluator/version, relevant input evidence, result, and limitations. An automated result is an indicator for investigation, not proof of truth, exploitability, or root cause. Human review is required before high-impact findings are treated as confirmed.
 3. **Modular monolith first:** One backend deployable with clear Python package boundaries. Split services only when measured scaling, isolation, or operational needs justify it.
 4. **Asynchronous expensive work:** Trace acceptance and durable enqueue are separated from model inference. Client ingestion should not wait for all evaluators.
 5. **Secure by default:** Tenant-scoped access, least privilege, secret hygiene, configurable redaction, retention, and auditable administrative actions are foundational.
