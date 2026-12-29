@@ -56,8 +56,6 @@ def test_unhandled_exception_is_sanitized_and_correlated() -> None:
 
 
 def test_validation_errors_use_standard_envelope() -> None:
-    from fastapi import FastAPI
-
     app = create_app(make_settings())
 
     @app.get("/api/v1/test-validation")
