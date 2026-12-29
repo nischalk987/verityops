@@ -38,11 +38,12 @@ export function createApiClient(options: ApiClientOptions = {}) {
         ...init.headers
       }
     });
+    const payload = await response.json();
     if (!response.ok) {
-      const payload = (await response.json()) as ApiError;
-      throw new ApiRequestError(response.status, payload);
+      const errorPayload = payload as ApiError;
+      throw new ApiRequestError(response.status, errorPayload);
     }
-    return (await response.json()) as T;
+    return payload as T;
   }
 
   return {
