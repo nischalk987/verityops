@@ -214,6 +214,8 @@ The following are **design requirements and provisional targets**, not measured 
 - Benchmark evaluator quality on labelled, held-out data; report precision, recall, F1, false-positive/negative counts and latency. Do not use training data as the only release evidence.
 - CI must run formatting/lint, type checking, unit tests, and deterministic integration/contract checks. Model/data quality gates run when relevant assets change.
 
+See [development conventions](standards/development-conventions.md) for Python, TypeScript, API, database, SDK, ML, logging, error-handling and testing conventions.
+
 ## Risks, assumptions, and deferred decisions
 
 See [ADRs](./adr/README.md), [risk register](./risk-register.md), and [deferred decisions](./decisions.md). Revisit this baseline when real measurements or implementation evidence contradict assumptions.
