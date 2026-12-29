@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { ApiRequestError, createApiClient } from "./api";
+import { createApiClient } from "./api";
 
 describe("typed API client", () => {
   it("uses the configured base URL and returns typed JSON", async () => {
