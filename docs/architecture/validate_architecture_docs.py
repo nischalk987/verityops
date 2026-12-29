@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import sys
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 REQUIRED = (
     "docs/architecture/README.md",
     "docs/architecture/adr/README.md",
