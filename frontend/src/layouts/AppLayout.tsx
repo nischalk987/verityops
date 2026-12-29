@@ -15,7 +15,7 @@ export function AppLayout() {
           <span><small>WORKSPACE</small><strong>Personal workspace</strong></span>
           <span aria-hidden="true">⌄</span>
         </div>
-        <nav className="primary-nav">
+        <nav className="primary-nav" aria-label="Main navigation">
           <p className="nav-heading">WORKSPACE</p>
           {appRoutes.map((route) => (
             <NavLink key={route.path} to={route.path} end={route.path === "/"} className={({ isActive }) => isActive ? "nav-link nav-link--active" : "nav-link"}>
