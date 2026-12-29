@@ -15,7 +15,7 @@ describe("typed API client", () => {
       request_id: "req-123"
     }), { status: 503 }));
     const client = createApiClient({ baseUrl: "/api/v1", fetchImpl });
-    await expect(client.get("health/ready")).rejects.toMatchObject<ApiRequestError>({
+    await expect(client.get("health/ready")).rejects.toMatchObject({
       status: 503,
       code: "NOT_READY",
       requestId: "req-123",
