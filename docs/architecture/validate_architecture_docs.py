@@ -50,7 +50,7 @@ def main() -> int:
             print(f"  - {term}")
         return 1
 
-    if len(re.findall(r"^# ADR-\\d{4}:", "\n".join(
+    if len(re.findall(r"^# ADR-\d{4}:", "\n".join(
         (ROOT / name).read_text(encoding="utf-8")
         for name in REQUIRED if "/adr/" in name and name.endswith(".md")
     ), flags=re.MULTILINE)) < 6:
