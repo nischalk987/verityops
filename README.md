@@ -152,6 +152,20 @@ The initial architecture baseline, module boundaries, trust boundaries, request/
 
 This repository is being established for research, dataset engineering, model experiments, and product implementation. No production readiness, detection accuracy, or security guarantee is claimed at this stage.
 
+
+## Development setup
+
+See [Contributor Guide](docs/CONTRIBUTING.md) for the supported setup and quality commands. Backend dependencies and tooling are configured in `backend/pyproject.toml`; frontend scripts and strict TypeScript checks are configured in `frontend/package.json`. Copy the root `.env.example` to `.env` for local-only settings. Never commit real credentials or customer trace data.
+
+Quick checks from the repository root:
+
+```bash
+make docs-check
+make install-backend
+make backend-lint backend-format-check backend-typecheck backend-test
+make frontend-install frontend-lint frontend-typecheck frontend-test frontend-build
+```
+
 ## Research references
 
 - [NIST AI Risk Management Framework: Generative AI Profile (NIST AI 600-1)](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
