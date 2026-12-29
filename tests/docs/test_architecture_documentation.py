@@ -3,7 +3,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 
-MODULE = Path(__file__).resolve().parents[1] / "architecture" / "validate_architecture_docs.py"
+MODULE = Path(__file__).resolve().parents[2] / "docs" / "architecture" / "validate_architecture_docs.py"
 SPEC = importlib.util.spec_from_file_location("validate_architecture_docs", MODULE)
 VALIDATOR = importlib.util.module_from_spec(SPEC)
 assert SPEC and SPEC.loader
