@@ -1,0 +1,2 @@
+# Install separately when doing model training/evaluation experiments.
+-e .[ml]
