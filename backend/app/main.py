@@ -1,7 +1,7 @@
 """FastAPI application factory and API conventions."""
-from contextlib import asynccontextmanager
 import logging
 import time
+from contextlib import asynccontextmanager
 from uuid import UUID, uuid4
 
 from fastapi import FastAPI, Request
