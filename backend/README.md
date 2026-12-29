@@ -61,7 +61,7 @@ pytest backend/tests
 
 ## Reproducibility
 
-Direct runtime/dev/ML dependencies are exact-pinned in `pyproject.toml`; Python is constrained to 3.11.x. CI installs the same backend dev group on Python 3.11. Transitive resolution must be locked by CI/package tooling before production deployment. Do not represent a manually written list of direct dependencies as a complete transitive lock.
+Direct runtime/dev/ML dependencies are exact-pinned in `pyproject.toml`; Python is constrained to 3.11.x. CI installs the same backend dev group on Python 3.11. A complete transitive lock is generated with pip-tools using the pinned Python runtime: run `python -m pip install -e ".[dev]"`, then `pip-compile --resolver=backtracking --generate-hashes --output-file requirements.lock pyproject.toml`. Re-run that command whenever dependency metadata changes, review the diff, and install with `pip-sync requirements.lock`. CI uses the pinned direct dependencies and can add lock-consistency checks once the generated lock is committed. Do not represent a manually written list of direct dependencies as a complete transitive lock.
 
 ## Configuration
 
