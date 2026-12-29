@@ -1,0 +1,5 @@
+# Reproducibility policy: direct runtime and dev requirements are exact-pinned
+# in pyproject.toml. Generate a complete transitive constraints snapshot using:
+#   pip-compile --resolver=backtracking --generate-hashes -o constraints.txt pyproject.toml
+# from the backend directory when package-index access is available.
+# This tracked file intentionally does not claim a fabricated transitive lock.
