@@ -1,5 +1,5 @@
 """Health and readiness routes."""
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from typing import Annotated\n\nfrom fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from app.api.dependencies import get_readiness_checks
 
@@ -15,7 +15,7 @@ def liveness() -> dict[str, str]:
 @router.get("/health/ready", summary="Dependency readiness")
 async def readiness(
     request: Request,
-    checks: dict[str, object] = Depends(get_readiness_checks),
+    checks: Annotated[dict[str, object], Depends(get_readiness_checks)],
 ) -> dict[str, object]:
     """Run registered dependency probes; no probes means explicitly not-ready."""
     results: dict[str, bool] = {}
