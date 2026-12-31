@@ -99,12 +99,14 @@ def create_app(
         message: str,
         details: dict[str, object] | None = None,
     ) -> JSONResponse:
+        request_id = getattr(request.state, "request_id", "-")
         return JSONResponse(
             status_code=status_code,
             content={
                 "error": {"code": code, "message": message, "details": details},
-                "request_id": getattr(request.state, "request_id", "-"),
+                "request_id": request_id,
             },
+            headers={"X-Request-ID": request_id},
         )
 
     @application.exception_handler(StarletteHTTPException)
