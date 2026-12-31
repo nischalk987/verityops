@@ -58,10 +58,7 @@ class Settings(BaseSettings):
     def validate_production_secrets(self) -> "Settings":
         """Require explicitly configured application secrets in production."""
         if self.app_env == "production":
-            if (
-                not self.api_key_pepper
-                or not self.api_key_pepper.get_secret_value().strip()
-            ):
+            if not self.api_key_pepper or not self.api_key_pepper.get_secret_value().strip():
                 raise ValueError("VERITYOPS_API_KEY_PEPPER must be set in production.")
             if not self.secret_key or not self.secret_key.get_secret_value().strip():
                 raise ValueError("VERITYOPS_SECRET_KEY must be set in production.")
