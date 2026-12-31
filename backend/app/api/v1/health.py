@@ -38,6 +38,9 @@ async def readiness(
     if not ready:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail={"code": "NOT_READY", "message": "Required dependencies are not ready."},
+            detail={
+                "code": "NOT_READY",
+                "message": "Required dependencies are not ready.",
+            },
         )
     return payload
