@@ -36,7 +36,12 @@ jobs:
       - name: Lint
         run: ruff check backend
       - name: Format check
-        run: ruff format --check backend
+        run: |
+          ruff format --check backend || {
+            echo "Ruff formatter diff (diagnostic):"
+            ruff format --diff backend
+            exit 1
+          }
       - name: Type check
         run: mypy backend/app
       - name: Unit tests and OpenAPI validation
