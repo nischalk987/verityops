@@ -97,7 +97,7 @@ def create_app(
         status_code: int,
         code: str,
         message: str,
-        details: dict | None = None,
+        details: dict[str, object] | None = None,
     ) -> JSONResponse:
         return JSONResponse(
             status_code=status_code,
@@ -109,7 +109,9 @@ def create_app(
 
     @application.exception_handler(StarletteHTTPException)
     async def http_exception_handler(request: Request, exc: StarletteHTTPException):
-        detail = exc.detail if isinstance(exc.detail, dict) else {}
+        detail: dict[str, object] = (
+            exc.detail if isinstance(exc.detail, dict) else {}
+        )
         return error_response(
             request,
             status_code=exc.status_code,
