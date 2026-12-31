@@ -1,4 +1,5 @@
 """Health and readiness routes."""
+
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
