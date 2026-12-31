@@ -22,9 +22,7 @@ class Settings(BaseSettings):
     app_env: Literal["development", "test", "production"] = "development"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     api_v1_prefix: str = "/api/v1"
-    database_url: str = (
-        "postgresql+psycopg://verityops:verityops@localhost:5432/verityops"
-    )
+    database_url: str = "postgresql+psycopg://verityops:verityops@localhost:5432/verityops"
     redis_url: str = "redis://localhost:6379/0"
     enable_external_providers: bool = False
     enable_redaction: bool = True
@@ -42,9 +40,7 @@ class Settings(BaseSettings):
     @classmethod
     def validate_api_prefix(cls, value: str) -> str:
         if not value.startswith("/") or value.endswith("/"):
-            raise ValueError(
-                "API prefix must start with '/' and must not end with '/'."
-            )
+            raise ValueError("API prefix must start with '/' and must not end with '/'.")
         return value
 
     @field_validator("cors_origins", "trusted_hosts", mode="before")
