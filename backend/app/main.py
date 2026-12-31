@@ -79,9 +79,7 @@ def create_app(
                     content={
                         "error": {
                             "code": "PAYLOAD_TOO_LARGE",
-                            "message": (
-                                "Request body exceeds the configured size limit."
-                            ),
+                            "message": "Request body exceeds the configured size limit.",
                         },
                         "request_id": request_id,
                     },
