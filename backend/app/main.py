@@ -71,13 +71,16 @@ def create_app(
         token = request_id_context.set(request_id)
         request.state.request_id = request_id
         try:
-            if int(request.headers.get("content-length", "0") or 0) > runtime_settings.max_request_body_bytes:
+            content_length = int(request.headers.get("content-length", "0") or 0)
+            if content_length > runtime_settings.max_request_body_bytes:
                 response = JSONResponse(
                     status_code=413,
                     content={
                         "error": {
                             "code": "PAYLOAD_TOO_LARGE",
-                            "message": "Request body exceeds the configured size limit.",
+                            "message": (
+                                "Request body exceeds the configured size limit."
+                            ),
                         },
                         "request_id": request_id,
                     },
@@ -116,9 +119,14 @@ def create_app(
         )
 
     @application.exception_handler(RequestValidationError)
-    async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    async def validation_exception_handler(
+        request: Request, exc: RequestValidationError
+    ):
         issues = [
-            {"location": list(error.get("loc", ())), "message": error.get("msg", "Invalid value")}
+            {
+                "location": list(error.get("loc", ())),
+                "message": error.get("msg", "Invalid value"),
+            }
             for error in exc.errors()
         ]
         return error_response(
