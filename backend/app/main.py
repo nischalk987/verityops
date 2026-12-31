@@ -1,4 +1,5 @@
 """FastAPI application factory and API conventions."""
+
 import logging
 import time
 from contextlib import asynccontextmanager
