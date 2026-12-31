@@ -1,4 +1,5 @@
 """Tests for API conventions and application lifecycle."""
+
 from fastapi.testclient import TestClient
 
 from app.core.config import Settings
