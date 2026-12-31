@@ -118,9 +118,7 @@ def create_app(
         )
 
     @application.exception_handler(RequestValidationError)
-    async def validation_exception_handler(
-        request: Request, exc: RequestValidationError
-    ):
+    async def validation_exception_handler(request: Request, exc: RequestValidationError):
         issues = [
             {
                 "location": list(error.get("loc", ())),
