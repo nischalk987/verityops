@@ -1,11 +1,11 @@
 """Health and readiness routes."""
 
+import inspect
 from typing import Annotated
-
-from app.api.dependencies import ReadinessProbe, get_readiness_checks
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
+from app.api.dependencies import ReadinessProbe, get_readiness_checks
 
 router = APIRouter(tags=["health"])
 
@@ -26,7 +26,7 @@ async def readiness(
     for name, probe in checks.items():
         try:
             result = probe()
-            if hasattr(result, "__await__"):
+            if inspect.isawaitable(result):
                 result = await result
             results[name] = result is True
         except Exception:
