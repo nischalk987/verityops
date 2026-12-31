@@ -2,11 +2,10 @@
 
 from typing import Annotated
 
-from app.api.dependencies import ReadinessProbe
+from app.api.dependencies import ReadinessProbe, get_readiness_checks
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
-from app.api.dependencies import get_readiness_checks
 
 router = APIRouter(tags=["health"])
 
