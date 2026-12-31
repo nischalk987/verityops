@@ -2,6 +2,8 @@
 
 from typing import Annotated
 
+from app.api.dependencies import ReadinessProbe
+
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from app.api.dependencies import get_readiness_checks
@@ -18,7 +20,7 @@ def liveness() -> dict[str, str]:
 @router.get("/health/ready", summary="Dependency readiness")
 async def readiness(
     request: Request,
-    checks: Annotated[dict[str, object], Depends(get_readiness_checks)],
+    checks: Annotated[dict[str, ReadinessProbe], Depends(get_readiness_checks)],
 ) -> dict[str, object]:
     """Run registered dependency probes; no probes means explicitly not-ready."""
     results: dict[str, bool] = {}
