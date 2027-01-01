@@ -1,4 +1,5 @@
 """Tenant-aware relational entities."""
+
 from datetime import datetime
 from uuid import UUID, uuid4
 
@@ -17,9 +18,11 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
 
+
 class TimestampMixin:
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+
 
 class Organization(TimestampMixin, Base):
     __tablename__ = "organizations"
@@ -27,6 +30,7 @@ class Organization(TimestampMixin, Base):
     name: Mapped[str] = mapped_column(String(160), nullable=False)
     slug: Mapped[str] = mapped_column(String(80), nullable=False, unique=True)
     status: Mapped[str] = mapped_column(String(24), nullable=False, default="active", server_default="active")
+
 
 class Project(TimestampMixin, Base):
     __tablename__ = "projects"
@@ -37,6 +41,7 @@ class Project(TimestampMixin, Base):
     slug: Mapped[str] = mapped_column(String(80), nullable=False)
     status: Mapped[str] = mapped_column(String(24), nullable=False, default="active", server_default="active")
     settings: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict, server_default="{}")
+
 
 class ApiKey(TimestampMixin, Base):
     __tablename__ = "api_keys"
@@ -51,6 +56,7 @@ class ApiKey(TimestampMixin, Base):
     expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
+
 class Trace(TimestampMixin, Base):
     __tablename__ = "traces"
     __table_args__ = (UniqueConstraint("organization_id", "project_id", "external_id", name="uq_traces_org_project_external"), Index("ix_traces_tenant_project_created", "organization_id", "project_id", "created_at"), Index("ix_traces_tenant_status_created", "organization_id", "status", "created_at"))
@@ -63,6 +69,7 @@ class Trace(TimestampMixin, Base):
     output_text: Mapped[str | None] = mapped_column(Text)
     reference_context: Mapped[str | None] = mapped_column(Text)
     metadata_json: Mapped[dict] = mapped_column("metadata", JSONB, nullable=False, default=dict, server_default="{}")
+
 
 class EvaluationRun(TimestampMixin, Base):
     __tablename__ = "evaluation_runs"
@@ -79,6 +86,7 @@ class EvaluationRun(TimestampMixin, Base):
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
+
 class Finding(TimestampMixin, Base):
     __tablename__ = "findings"
     __table_args__ = (Index("ix_findings_tenant_status_created", "organization_id", "status", "created_at"), Index("ix_findings_tenant_project_severity", "organization_id", "project_id", "severity"))
@@ -94,6 +102,7 @@ class Finding(TimestampMixin, Base):
     description: Mapped[str] = mapped_column(Text, nullable=False)
     evidence: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict, server_default="{}")
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
 
 class AuditEvent(Base):
     __tablename__ = "audit_events"
