@@ -7,7 +7,15 @@ from app.models import ApiKey, AuditEvent, EvaluationRun, Finding, Organization,
 
 
 def test_all_entities_registered() -> None:
-    assert set(Base.metadata.tables) == {"organizations", "projects", "api_keys", "traces", "evaluation_runs", "findings", "audit_events"}
+    assert set(Base.metadata.tables) == {
+        "organizations",
+        "projects",
+        "api_keys",
+        "traces",
+        "evaluation_runs",
+        "findings",
+        "audit_events",
+    }
 
 
 def test_tenant_rows_have_explicit_scope() -> None:
@@ -16,9 +24,15 @@ def test_tenant_rows_have_explicit_scope() -> None:
 
 
 def test_unique_scopes_are_tenant_aware() -> None:
-    cases = ((Project, ("organization_id", "slug")), (Trace, ("organization_id", "project_id", "external_id")), (ApiKey, ("organization_id", "key_prefix")))
+    cases = (
+        (Project, ("organization_id", "slug")),
+        (Trace, ("organization_id", "project_id", "external_id")),
+        (ApiKey, ("organization_id", "key_prefix")),
+    )
     for model, expected in cases:
-        constraints = [item for item in model.__table__.constraints if isinstance(item, UniqueConstraint)]
+        constraints = [
+            item for item in model.__table__.constraints if isinstance(item, UniqueConstraint)
+        ]
         assert any(tuple(col.name for col in item.columns) == expected for item in constraints)
 
 
