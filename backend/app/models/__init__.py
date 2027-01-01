@@ -1,4 +1,5 @@
 """Register ORM models with metadata."""
+
 from app.models.entities import (
     ApiKey,
     AuditEvent,
