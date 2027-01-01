@@ -1,8 +1,10 @@
 """Alembic revision graph tests."""
+
 from pathlib import Path
 
 from alembic.config import Config
 from alembic.script import ScriptDirectory
+
 
 def test_initial_revision_is_single_head() -> None:
     config = Config(str(Path(__file__).parents[1] / "alembic.ini"))
