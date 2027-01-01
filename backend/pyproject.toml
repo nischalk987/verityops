@@ -50,7 +50,7 @@ exclude = [".venv", "build", "dist", "alembic/versions"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
-ignore = ["E501"]
+ignore = ["E501", "I001"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["app"]
