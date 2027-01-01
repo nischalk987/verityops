@@ -1,5 +1,6 @@
 """Relational schema contract tests without PostgreSQL."""
 from sqlalchemy import UniqueConstraint
+
 from app.db.base import Base
 from app.models import ApiKey, AuditEvent, EvaluationRun, Finding, Organization, Project, Trace
 
