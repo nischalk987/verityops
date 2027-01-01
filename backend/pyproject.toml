@@ -16,7 +16,6 @@ dependencies = [
   "sqlalchemy==2.0.36",
   "psycopg[binary]==3.2.3",
   "alembic==1.14.0",
-  "SQLAlchemy==2.0.36",
   "redis==5.2.1",
   "celery==5.4.0",
 ]
