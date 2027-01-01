@@ -1,4 +1,5 @@
 """Shared API response schemas and pagination conventions."""
+
 from typing import Any, Generic, TypeVar
 
 from pydantic import BaseModel, Field

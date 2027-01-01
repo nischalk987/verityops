@@ -1,4 +1,5 @@
 """Validated application configuration."""
+
 from functools import lru_cache
 from typing import Literal
 
@@ -30,7 +31,9 @@ class Settings(BaseSettings):
     secret_key: SecretStr | None = None
     cors_origins: list[str] = Field(default_factory=list)
     cors_allow_credentials: bool = False
-    trusted_hosts: list[str] = Field(default_factory=lambda: ["localhost", "127.0.0.1", "testserver"])
+    trusted_hosts: list[str] = Field(
+        default_factory=lambda: ["localhost", "127.0.0.1", "testserver"]
+    )
     max_request_body_bytes: int = Field(default=1_048_576, ge=1_024, le=10_485_760)
 
     @field_validator("api_v1_prefix")
@@ -56,7 +59,9 @@ class Settings(BaseSettings):
             if not self.secret_key or not self.secret_key.get_secret_value().strip():
                 raise ValueError("VERITYOPS_SECRET_KEY must be set in production.")
             if not self.trusted_hosts or "*" in self.trusted_hosts:
-                raise ValueError("VERITYOPS_TRUSTED_HOSTS must be explicitly restricted in production.")
+                raise ValueError(
+                    "VERITYOPS_TRUSTED_HOSTS must be explicitly restricted in production."
+                )
         return self
 
 

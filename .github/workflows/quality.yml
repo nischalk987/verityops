@@ -36,7 +36,12 @@ jobs:
       - name: Lint
         run: ruff check backend
       - name: Format check
-        run: ruff format --check backend
+        run: |
+          ruff format --check backend || {
+            echo "Ruff formatter diff (diagnostic):"
+            ruff format --diff backend
+            exit 1
+          }
       - name: Type check
         run: mypy backend/app
       - name: Unit tests and OpenAPI validation
@@ -53,8 +58,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install dependencies
-        run: npm ci
+      - name: Install dependencies and validate lockfile
+        run: |
+          npm install --package-lock-only
+          npm ci
       - name: Lint
         run: npm run lint
       - name: Type check

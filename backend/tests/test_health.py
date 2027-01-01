@@ -1,4 +1,5 @@
 """Smoke tests for liveness and readiness routes."""
+
 from fastapi.testclient import TestClient
 
 from app.core.config import Settings

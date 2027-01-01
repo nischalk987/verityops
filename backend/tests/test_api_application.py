@@ -1,4 +1,5 @@
 """Tests for API conventions and application lifecycle."""
+
 from fastapi.testclient import TestClient
 
 from app.core.config import Settings
@@ -26,11 +27,17 @@ def test_readiness_is_not_ready_without_dependency_probes() -> None:
 
 def test_readiness_uses_injected_dependency_probes() -> None:
     client = TestClient(
-        create_app(make_settings(), readiness_checks={"database": lambda: True, "redis": lambda: True})
+        create_app(
+            make_settings(),
+            readiness_checks={"database": lambda: True, "redis": lambda: True},
+        )
     )
     response = client.get("/api/v1/health/ready")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "checks": {"database": True, "redis": True}}
+    assert response.json() == {
+        "status": "ok",
+        "checks": {"database": True, "redis": True},
+    }
 
 
 def test_invalid_request_id_is_replaced_and_returned() -> None:

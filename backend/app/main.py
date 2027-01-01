@@ -1,11 +1,11 @@
 """FastAPI application factory and API conventions."""
-from contextlib import asynccontextmanager
+
 import logging
 import time
+from contextlib import asynccontextmanager
 from uuid import UUID, uuid4
 
 from fastapi import FastAPI, Request
-from fastapi import Request as FastAPIRequest
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -72,7 +72,8 @@ def create_app(
         token = request_id_context.set(request_id)
         request.state.request_id = request_id
         try:
-            if int(request.headers.get("content-length", "0") or 0) > runtime_settings.max_request_body_bytes:
+            content_length = int(request.headers.get("content-length", "0") or 0)
+            if content_length > runtime_settings.max_request_body_bytes:
                 response = JSONResponse(
                     status_code=413,
                     content={
@@ -96,19 +97,21 @@ def create_app(
         status_code: int,
         code: str,
         message: str,
-        details: dict | None = None,
+        details: dict[str, object] | None = None,
     ) -> JSONResponse:
+        request_id = getattr(request.state, "request_id", "-")
         return JSONResponse(
             status_code=status_code,
             content={
                 "error": {"code": code, "message": message, "details": details},
-                "request_id": getattr(request.state, "request_id", "-"),
+                "request_id": request_id,
             },
+            headers={"X-Request-ID": request_id},
         )
 
     @application.exception_handler(StarletteHTTPException)
     async def http_exception_handler(request: Request, exc: StarletteHTTPException):
-        detail = exc.detail if isinstance(exc.detail, dict) else {}
+        detail: dict[str, object] = exc.detail if isinstance(exc.detail, dict) else {}
         return error_response(
             request,
             status_code=exc.status_code,
@@ -119,7 +122,10 @@ def create_app(
     @application.exception_handler(RequestValidationError)
     async def validation_exception_handler(request: Request, exc: RequestValidationError):
         issues = [
-            {"location": list(error.get("loc", ())), "message": error.get("msg", "Invalid value")}
+            {
+                "location": list(error.get("loc", ())),
+                "message": error.get("msg", "Invalid value"),
+            }
             for error in exc.errors()
         ]
         return error_response(

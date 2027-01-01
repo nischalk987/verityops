@@ -1,7 +1,11 @@
 """Health and readiness routes."""
+
+import inspect
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
-from app.api.dependencies import get_readiness_checks
+from app.api.dependencies import ReadinessProbe, get_readiness_checks
 
 router = APIRouter(tags=["health"])
 
@@ -15,14 +19,14 @@ def liveness() -> dict[str, str]:
 @router.get("/health/ready", summary="Dependency readiness")
 async def readiness(
     request: Request,
-    checks: dict[str, object] = Depends(get_readiness_checks),
+    checks: Annotated[dict[str, ReadinessProbe], Depends(get_readiness_checks)],
 ) -> dict[str, object]:
     """Run registered dependency probes; no probes means explicitly not-ready."""
     results: dict[str, bool] = {}
     for name, probe in checks.items():
         try:
             result = probe()
-            if hasattr(result, "__await__"):
+            if inspect.isawaitable(result):
                 result = await result
             results[name] = result is True
         except Exception:
@@ -36,6 +40,9 @@ async def readiness(
     if not ready:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail={"code": "NOT_READY", "message": "Required dependencies are not ready."},
+            detail={
+                "code": "NOT_READY",
+                "message": "Required dependencies are not ready.",
+            },
         )
     return payload
