@@ -19,7 +19,7 @@ class Organization(TimestampMixin, Base):
 
 class Project(TimestampMixin, Base):
     __tablename__ = "projects"
-    __table_args__ = (UniqueConstraint("organization_id", "slug"), Index("ix_projects_org_created", "organization_id", "created_at"))
+    __table_args__ = (UniqueConstraint("organization_id", "slug", name="uq_projects_org_slug"), Index("ix_projects_org_created", "organization_id", "created_at"))
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     organization_id: Mapped[UUID] = mapped_column(ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False)
     name: Mapped[str] = mapped_column(String(160), nullable=False)
@@ -29,7 +29,7 @@ class Project(TimestampMixin, Base):
 
 class ApiKey(TimestampMixin, Base):
     __tablename__ = "api_keys"
-    __table_args__ = (UniqueConstraint("organization_id", "key_prefix"), Index("ix_api_keys_project_active", "project_id", "revoked_at"))
+    __table_args__ = (UniqueConstraint("organization_id", "key_prefix", name="uq_api_keys_org_prefix"), Index("ix_api_keys_project_active", "project_id", "revoked_at"))
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     organization_id: Mapped[UUID] = mapped_column(ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False)
     project_id: Mapped[UUID] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
@@ -42,7 +42,7 @@ class ApiKey(TimestampMixin, Base):
 
 class Trace(TimestampMixin, Base):
     __tablename__ = "traces"
-    __table_args__ = (UniqueConstraint("organization_id", "project_id", "external_id"), Index("ix_traces_tenant_project_created", "organization_id", "project_id", "created_at"), Index("ix_traces_tenant_status_created", "organization_id", "status", "created_at"))
+    __table_args__ = (UniqueConstraint("organization_id", "project_id", "external_id", name="uq_traces_org_project_external"), Index("ix_traces_tenant_project_created", "organization_id", "project_id", "created_at"), Index("ix_traces_tenant_status_created", "organization_id", "status", "created_at"))
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     organization_id: Mapped[UUID] = mapped_column(ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False)
     project_id: Mapped[UUID] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
