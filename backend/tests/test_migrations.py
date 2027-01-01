@@ -1,5 +1,6 @@
 """Alembic revision graph tests."""
 from pathlib import Path
+
 from alembic.config import Config
 from alembic.script import ScriptDirectory
 
